@@ -459,7 +459,7 @@ def t_typewriter_fuse() -> None:
         TF.ocr_fit = _of
     check("combine：外推首字压在区间下界上不投票（像素三路平票时取像素那边）；不在下界上的外推值照旧排第一",
           _pinned["first"] == TF.snap(_ts, 866_667) and _free["first"] == TF.snap(_ts, 850_000), (_pinned, _free))
-    # 亮底亮字：出字前字形像素就和模板差不多，命中率停在过门的平台上（jitensha 硬字幕，2026-12-08）
+    # 亮底亮字：出字前字形像素就和模板差不多，命中率停在过门的平台上（白字黑边硬字幕，2026-12-08）
     _plat = [0.72] * 7 + [1.0] * 9
     check("settle_onset：窗首就过门时取干净的台阶（平台 0.72 → 1.0）",
           TF.last_onset(np.array(_plat) >= TF.GLYPH_THR) == 0 and TF.settle_onset(_plat) == 7, TF.settle_onset(_plat))
